@@ -1059,17 +1059,50 @@ body {
 }
 
 @media print {
-  .topbar,
-  .spotlight,
-  #bosqichlar {
-    break-inside: avoid;
+  @page {
+    margin: 10mm;
   }
 
-  .topbar__actions {
-    display: none;
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   body {
     background: #ffffff;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .topbar {
+    position: static;
+    display: none;
+  }
+
+  .hero-section {
+    padding: 0 0 18px;
+  }
+
+  .section {
+    padding: 18px 0;
+  }
+
+  .infographic-card,
+  .kpi-card,
+  .table-wrap {
+    box-shadow: none;
+  }
+
+  .infographic-card,
+  .kpi-card,
+  .spotlight,
+  .panel-card,
+  .table-wrap,
+  .summary-table tr,
+  .section-head {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
